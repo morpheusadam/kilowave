@@ -1,10 +1,10 @@
-﻿<div align="center">
+<div align="center">
 
 # Kilowave
 
 **A SynthWave '84 theme for [Kilo Code](https://marketplace.visualstudio.com/items?itemName=kilocode.kilo-code).**
 
-Neon pink, cyan and deep violet â€” across every Kilo panel.
+Neon pink, cyan and deep violet — across every Kilo panel.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-ff7edb?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows-463a6b?style=flat-square)](#install)
@@ -14,7 +14,7 @@ Neon pink, cyan and deep violet â€” across every Kilo panel.
 
 ---
 
-Kilo's panels have no theme system of their own â€” they borrow colours from your active VSCode theme. Kilowave overrides them at the source, so **Kilo goes full synthwave while the rest of your editor stays exactly as you like it**.
+Kilo's panels have no theme system of their own — they borrow colours from your active VSCode theme. Kilowave overrides them at the source, so **Kilo goes full synthwave while the rest of your editor stays exactly as you like it**.
 
 Install it, reload, and every Kilo surface is themed. One command to undo.
 
@@ -35,13 +35,13 @@ Install it, reload, and every Kilo surface is themed. One command to undo.
 
 ## Highlights
 
-**Thinking that looks like thinking.** Reasoning cards render italic under an uppercase label. While the model is still streaming, the edge turns cyan and the label pulses â€” so *thinking* and *thought* never look the same.
+**Thinking that looks like thinking.** Reasoning cards render italic under an uppercase label. While the model is still streaming, the edge turns cyan and the label pulses — so *thinking* and *thought* never look the same.
 
 **Tool cards that breathe.** A running tool glows softly and settles the moment it finishes. `completed` goes green, `interrupted` goes orange and struck through, failures take a red edge.
 
 **Code worth reading.** Shiki blocks get a border, radius and a proper mono stack with ligatures off. Inline code becomes a pink chip instead of a grey smudge.
 
-**Decisions that look like decisions.** Permission prompts carry a distinct orange edge â€” when Kilo asks for approval, it shouldn't blend into the transcript.
+**Decisions that look like decisions.** Permission prompts carry a distinct orange edge — when Kilo asks for approval, it shouldn't blend into the transcript.
 
 **Finish where it counts.** Glass overlays with backdrop blur, real `kbd` chips in tooltips, gradient progress bars, tabular numbers that don't jitter as they tick, thin violet scrollbars.
 
@@ -49,7 +49,7 @@ Install it, reload, and every Kilo surface is themed. One command to undo.
 
 ## What's covered
 
-All six Kilo webviews â€” not just the chat:
+All six Kilo webviews — not just the chat:
 
 | Panel | File |
 |---|---|
@@ -62,7 +62,7 @@ All six Kilo webviews â€” not just the chat:
 
 ## Install
 
-> **Requirements** â€” Windows, PowerShell, and Kilo Code already installed.
+> **Requirements** — Windows, PowerShell, and Kilo Code already installed.
 
 ```powershell
 git clone https://github.com/morpheusadam/kilowave.git
@@ -72,7 +72,7 @@ powershell -ExecutionPolicy Bypass -File .\apply.ps1
 
 Then run **Developer: Reload Window** in VSCode (`Ctrl+Shift+P`).
 
-The script finds your installed Kilo version on its own, backs up each stock stylesheet to `.css.bak`, and patches from that backup â€” so running it twice is safe.
+The script finds your installed Kilo version on its own, backs up each stock stylesheet to `.css.bak`, and patches from that backup — so running it twice is safe.
 
 ### Uninstall
 
@@ -92,27 +92,27 @@ Kilowave appends CSS layers to Kilo's compiled stylesheets. They apply in filena
 
 | Layer | What it does |
 |---|---|
-| `01-base.css` | VSCode theme variables (`--vscode-*`) â€” the base recolour |
+| `01-base.css` | VSCode theme variables (`--vscode-*`) — the base recolour |
 | `02-pro.css` | Typography, terminal, overlays, `kbd` chips, micro-interactions |
 | `03-states.css` | Kilo's own design tokens, code blocks, reasoning, task tools, live states |
 
-**Layer 3 is the one that matters.** Kilo ships a semantic token system of its own â€” roughly 212 tokens like `--text-weak`, `--surface-inset-base`, `--icon-success-base` â€” and *those* paint most of the widgets. The `--vscode-*` variables alone only get you part of the way. Kilo defines its dark values under `.dark` / `[data-theme=dark]`, which outrank `:root`, which is why the overrides carry `!important`.
+**Layer 3 is the one that matters.** Kilo ships a semantic token system of its own — roughly 212 tokens like `--text-weak`, `--surface-inset-base`, `--icon-success-base` — and *those* paint most of the widgets. The `--vscode-*` variables alone only get you part of the way. Kilo defines its dark values under `.dark` / `[data-theme=dark]`, which outrank `:root`, which is why the overrides carry `!important`.
 
 ### Make it yours
 
-Every colour flows from the variables at the top of `01-base.css` (`--sw-bg`, `--sw-pink`, `--sw-cyan`, â€¦) and the token block in `03-states.css`. Edit those, re-run `apply.ps1`, reload.
+Every colour flows from the variables at the top of `01-base.css` (`--sw-bg`, `--sw-pink`, `--sw-cyan`, …) and the token block in `03-states.css`. Edit those, re-run `apply.ps1`, reload.
 
-Want to add your own tweaks? Drop an `NN-*.css` file next to `apply.ps1` â€” say `04-mine.css`. The script globs `[0-9][0-9]-*.css` and picks it up automatically, no script edits required.
+Want to add your own tweaks? Drop an `NN-*.css` file next to `apply.ps1` — say `04-mine.css`. The script globs `[0-9][0-9]-*.css` and picks it up automatically, no script edits required.
 
 ## Caveats
 
-Read these before installing â€” they're the honest trade-offs:
+Read these before installing — they're the honest trade-offs:
 
 - **It patches; it doesn't extend.** Kilowave writes into Kilo's extension folder. That's reversible (`-Revert`, plus every `.bak`), but it isn't a supported extension point, and Kilo makes no promises about it.
 - **Updates wipe it.** Every Kilo update means re-running `apply.ps1`.
-- **Selectors can drift.** The styling hooks onto Kilo's internal `[data-slot=â€¦]` attributes. A future release may rename them, leaving parts of the theme inert â€” visually incomplete rather than broken.
+- **Selectors can drift.** The styling hooks onto Kilo's internal `[data-slot=…]` attributes. A future release may rename them, leaving parts of the theme inert — visually incomplete rather than broken.
 - **Syntax colours stay Kilo's.** Shiki writes token colours inline on each span, where CSS can't reach. The code block *container* is themed; the keyword colours aren't.
-- **Windows only.** The installer is PowerShell. The CSS itself is portable â€” on macOS or Linux, append the layers to the same files by hand.
+- **Windows only.** The installer is PowerShell. The CSS itself is portable — on macOS or Linux, append the layers to the same files by hand.
 
 ## Credits
 
