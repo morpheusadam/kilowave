@@ -1,49 +1,78 @@
-# Kilo SynthWave
+﻿<div align="center">
 
-A **SynthWave '84** theme for the [Kilo Code](https://marketplace.visualstudio.com/items?itemName=kilocode.kilo-code) VSCode extension.
+# Kilowave
 
-Kilo's webview panels don't ship a theme system of their own — they inherit colours from your active VSCode theme. This patch overrides them directly, so the Kilo panels can be SynthWave while the rest of your editor stays on whatever theme you like.
+**A SynthWave '84 theme for [Kilo Code](https://marketplace.visualstudio.com/items?itemName=kilocode.kilo-code).**
 
-It covers **all six** Kilo panels: chat, diff viewer, virtual diff, agent manager, marketplace, and KiloClaw.
+Neon pink, cyan and deep violet â€” across every Kilo panel.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-ff7edb?style=flat-square)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows-463a6b?style=flat-square)](#install)
+[![Panels](https://img.shields.io/badge/panels-6-36f9f6?style=flat-square)](#whats-covered)
+
+</div>
+
+---
+
+Kilo's panels have no theme system of their own â€” they borrow colours from your active VSCode theme. Kilowave overrides them at the source, so **Kilo goes full synthwave while the rest of your editor stays exactly as you like it**.
+
+Install it, reload, and every Kilo surface is themed. One command to undo.
 
 ## Palette
 
-| Role | Colour |
+| | Role | Hex |
+|---|---|---|
+| ![](https://readme-swatches.vercel.app/1a1726?style=round) | Background | `#1a1726` |
+| ![](https://readme-swatches.vercel.app/262335?style=round) | Surface | `#262335` |
+| ![](https://readme-swatches.vercel.app/1f1d2b?style=round) | Elevated | `#1f1d2b` |
+| ![](https://readme-swatches.vercel.app/2a2640?style=round) | Input | `#2a2640` |
+| ![](https://readme-swatches.vercel.app/463a6b?style=round) | Border | `#463a6b` |
+| ![](https://readme-swatches.vercel.app/ff7edb?style=round) | **Accent** | `#ff7edb` |
+| ![](https://readme-swatches.vercel.app/36f9f6?style=round) | **Link** | `#36f9f6` |
+| ![](https://readme-swatches.vercel.app/72f1b8?style=round) | Success | `#72f1b8` |
+| ![](https://readme-swatches.vercel.app/fede5d?style=round) | Warning | `#fede5d` |
+| ![](https://readme-swatches.vercel.app/fe4450?style=round) | Error | `#fe4450` |
+
+## Highlights
+
+**Thinking that looks like thinking.** Reasoning cards render italic under an uppercase label. While the model is still streaming, the edge turns cyan and the label pulses â€” so *thinking* and *thought* never look the same.
+
+**Tool cards that breathe.** A running tool glows softly and settles the moment it finishes. `completed` goes green, `interrupted` goes orange and struck through, failures take a red edge.
+
+**Code worth reading.** Shiki blocks get a border, radius and a proper mono stack with ligatures off. Inline code becomes a pink chip instead of a grey smudge.
+
+**Decisions that look like decisions.** Permission prompts carry a distinct orange edge â€” when Kilo asks for approval, it shouldn't blend into the transcript.
+
+**Finish where it counts.** Glass overlays with backdrop blur, real `kbd` chips in tooltips, gradient progress bars, tabular numbers that don't jitter as they tick, thin violet scrollbars.
+
+**Considerate by default.** One consistent focus ring throughout, and `prefers-reduced-motion` switches every animation off.
+
+## What's covered
+
+All six Kilo webviews â€” not just the chat:
+
+| Panel | File |
 |---|---|
-| Background | `#1a1726` |
-| Surface | `#262335` |
-| Elevated | `#1f1d2b` |
-| Input | `#2a2640` |
-| Border | `#463a6b` |
-| Accent (pink) | `#ff7edb` |
-| Link (cyan) | `#36f9f6` |
-| Success | `#72f1b8` |
-| Warning | `#fede5d` |
-| Error | `#fe4450` |
-
-## What it styles
-
-- **Chat** — user messages as elevated cards with a pink edge; tool cards that glow on hover and *breathe* while running
-- **Thinking** — reasoning cards render italic with an uppercase label; while streaming, the edge turns cyan and the label pulses, so "thinking" reads differently from "thought"
-- **Code** — Shiki blocks get a border, radius and mono stack; inline code becomes a pink chip
-- **Diffs** — synthwave green/red, with a distinct orange edge on permission prompts (a decision moment should look like one)
-- **States** — `completed` green, `interrupted` orange and struck through, errors red-edged, finished todos recede
-- **Widgets** — glass overlays with backdrop blur, `kbd` chips in tooltips, gradient progress bars, thin purple scrollbars
-- **A11y** — one consistent focus ring, and `prefers-reduced-motion` disables every animation
+| Chat | `webview.css` |
+| Diff viewer | `diff-viewer.css` |
+| Virtual diff | `diff-virtual.css` |
+| Agent manager | `agent-manager.css` |
+| Marketplace | `marketplace.css` |
+| KiloClaw | `kiloclaw.css` |
 
 ## Install
 
-> Requires PowerShell on Windows. Kilo Code must already be installed.
+> **Requirements** â€” Windows, PowerShell, and Kilo Code already installed.
 
 ```powershell
-git clone https://github.com/morpheusadam/kilo-synthwave.git
-cd kilo-synthwave
+git clone https://github.com/morpheusadam/kilowave.git
+cd kilowave
 powershell -ExecutionPolicy Bypass -File .\apply.ps1
 ```
 
 Then run **Developer: Reload Window** in VSCode (`Ctrl+Shift+P`).
 
-The script finds your installed Kilo version automatically, backs up each stock `.css` to `.css.bak`, and appends the theme layers.
+The script finds your installed Kilo version on its own, backs up each stock stylesheet to `.css.bak`, and patches from that backup â€” so running it twice is safe.
 
 ### Uninstall
 
@@ -51,40 +80,45 @@ The script finds your installed Kilo version automatically, backs up each stock 
 powershell -ExecutionPolicy Bypass -File .\apply.ps1 -Revert
 ```
 
-Restores every file from its `.bak`. Reload the window afterwards.
+Every file is restored from its backup. Reload the window afterwards.
 
 ### After a Kilo update
 
-Kilo updates overwrite `dist/`, which removes the patch. Just run `apply.ps1` again.
+Updates overwrite Kilo's `dist/` folder and take the theme with it. Run `apply.ps1` again.
 
 ## How it works
 
-`apply.ps1` appends CSS layers to Kilo's compiled stylesheets in `dist/`. Layers apply in filename order:
+Kilowave appends CSS layers to Kilo's compiled stylesheets. They apply in filename order:
 
-| Layer | Purpose |
+| Layer | What it does |
 |---|---|
-| `01-base.css` | VSCode theme variables (`--vscode-*`) — the base recolour |
-| `02-pro.css` | Typography, terminal, overlays, kbd chips, micro-interactions |
-| `03-states.css` | Kilo's own design tokens (`--text-weak`, `--surface-inset-base`, …) plus code blocks, reasoning, task tools, live states |
+| `01-base.css` | VSCode theme variables (`--vscode-*`) â€” the base recolour |
+| `02-pro.css` | Typography, terminal, overlays, `kbd` chips, micro-interactions |
+| `03-states.css` | Kilo's own design tokens, code blocks, reasoning, task tools, live states |
 
-Layer 3 matters most: Kilo has its own semantic token system (~212 tokens), and *those* are what actually paint most widgets — not the `--vscode-*` variables. Kilo defines its dark values under `.dark` / `[data-theme=dark]`, which outrank `:root`, so the overrides carry `!important`.
+**Layer 3 is the one that matters.** Kilo ships a semantic token system of its own â€” roughly 212 tokens like `--text-weak`, `--surface-inset-base`, `--icon-success-base` â€” and *those* paint most of the widgets. The `--vscode-*` variables alone only get you part of the way. Kilo defines its dark values under `.dark` / `[data-theme=dark]`, which outrank `:root`, which is why the overrides carry `!important`.
 
-To add your own layer, drop an `NN-*.css` file next to `apply.ps1` — the script picks it up automatically, no edits needed.
+### Make it yours
 
-### Recolouring it
+Every colour flows from the variables at the top of `01-base.css` (`--sw-bg`, `--sw-pink`, `--sw-cyan`, â€¦) and the token block in `03-states.css`. Edit those, re-run `apply.ps1`, reload.
 
-Every colour flows from the variables at the top of `01-base.css` (`--sw-bg`, `--sw-pink`, `--sw-cyan`, …) and the token block in `03-states.css`. Change those and re-run `apply.ps1`.
+Want to add your own tweaks? Drop an `NN-*.css` file next to `apply.ps1` â€” say `04-mine.css`. The script globs `[0-9][0-9]-*.css` and picks it up automatically, no script edits required.
 
 ## Caveats
 
-Worth knowing before you install:
+Read these before installing â€” they're the honest trade-offs:
 
-- **Patching, not extending.** This edits files inside Kilo's extension folder. It's reversible (`-Revert`, plus `.bak` files), but it is not a supported extension point.
-- **Updates wipe it.** Re-run `apply.ps1` after every Kilo update.
-- **Selectors can drift.** The styling hooks onto Kilo's internal `[data-slot=…]` attributes. A Kilo release may rename them, which makes parts of the theme inert — visually incomplete, not broken.
-- **Syntax colours are untouched.** Shiki sets token colours inline on each span, so CSS can't reach them. The code block *container* is themed; the keyword colours stay Kilo's.
-- **Windows only.** The script is PowerShell. The CSS itself is portable — on macOS/Linux you can append the layers by hand.
+- **It patches; it doesn't extend.** Kilowave writes into Kilo's extension folder. That's reversible (`-Revert`, plus every `.bak`), but it isn't a supported extension point, and Kilo makes no promises about it.
+- **Updates wipe it.** Every Kilo update means re-running `apply.ps1`.
+- **Selectors can drift.** The styling hooks onto Kilo's internal `[data-slot=â€¦]` attributes. A future release may rename them, leaving parts of the theme inert â€” visually incomplete rather than broken.
+- **Syntax colours stay Kilo's.** Shiki writes token colours inline on each span, where CSS can't reach. The code block *container* is themed; the keyword colours aren't.
+- **Windows only.** The installer is PowerShell. The CSS itself is portable â€” on macOS or Linux, append the layers to the same files by hand.
+
+## Credits
+
+Palette inspired by [SynthWave '84](https://github.com/robb0wen/synthwave-vscode) by Robb Owen.
+Not affiliated with Kilo Code.
 
 ## License
 
-MIT
+[MIT](LICENSE)
