@@ -1,0 +1,254 @@
+
+/* ==== KILO-SYNTHWAVE-BLOCK-START ====
+   Recolours + polishes the Kilo Code chat panel to match the Claude Code panel
+   as themed by Master RTL (rtlMarkdown.claudeCodeTheme = "synthwave").
+   Palette: SynthWave '84.
+   Fully reversible: delete everything from BLOCK-START to BLOCK-END,
+   or restore webview.css.bak sitting next to this file. */
+
+:root, html, body {
+  color-scheme: dark;
+
+  /* --- palette --- */
+  --sw-bg:        #1a1726;
+  --sw-surface:   #262335;
+  --sw-elevated:  #1f1d2b;
+  --sw-input:     #2a2640;
+  --sw-border:    #463a6b;
+  --sw-pink:      #ff7edb;
+  --sw-cyan:      #36f9f6;
+  --sw-muted:     #b8a7d9;
+  --sw-dim:       #6a5a99;
+  --sw-red:       #fe4450;
+  --sw-yellow:    #fede5d;
+  --sw-radius:    8px;
+
+  /* --- surfaces --- */
+  --vscode-editor-background: var(--sw-bg) !important;
+  --vscode-sideBar-background: var(--sw-surface) !important;
+  --vscode-panel-background: var(--sw-surface) !important;
+  --vscode-terminal-background: var(--sw-bg) !important;
+  --vscode-editorWidget-background: var(--sw-elevated) !important;
+  --vscode-menu-background: var(--sw-elevated) !important;
+  --vscode-dropdown-background: var(--sw-input) !important;
+  --vscode-input-background: var(--sw-input) !important;
+  --vscode-textCodeBlock-background: var(--sw-bg) !important;
+  --vscode-editorStickyScrollHover-background: var(--sw-input) !important;
+
+  /* --- text --- */
+  --vscode-foreground: #ffffff !important;
+  --vscode-editor-foreground: #ffffff !important;
+  --vscode-input-foreground: #ffffff !important;
+  --vscode-dropdown-foreground: #ffffff !important;
+  --vscode-descriptionForeground: var(--sw-muted) !important;
+  --vscode-icon-foreground: var(--sw-muted) !important;
+  --vscode-input-placeholderForeground: var(--sw-dim) !important;
+  --vscode-editorLineNumber-foreground: var(--sw-dim) !important;
+  --vscode-editorGhostText-foreground: var(--sw-dim) !important;
+
+  /* --- links / accents --- */
+  --vscode-textLink-foreground: var(--sw-cyan) !important;
+  --vscode-textLink-activeForeground: var(--sw-cyan) !important;
+  --vscode-editorWarning-foreground: var(--sw-yellow) !important;
+  --vscode-editorError-foreground: var(--sw-red) !important;
+  --vscode-focusBorder: var(--sw-pink) !important;
+
+  /* --- borders --- */
+  --vscode-panel-border: var(--sw-border) !important;
+  --vscode-widget-border: var(--sw-border) !important;
+  --vscode-editorGroup-border: var(--sw-border) !important;
+  --vscode-editorWidget-border: var(--sw-border) !important;
+  --vscode-input-border: var(--sw-border) !important;
+  --vscode-dropdown-border: var(--sw-border) !important;
+
+  /* --- buttons / badges --- */
+  --vscode-button-background: var(--sw-pink) !important;
+  --vscode-button-foreground: var(--sw-bg) !important;
+  --vscode-button-hoverBackground: #ff9ce4 !important;
+  --vscode-button-border: transparent !important;
+  --vscode-button-secondaryBackground: var(--sw-input) !important;
+  --vscode-button-secondaryForeground: #ffffff !important;
+  --vscode-button-secondaryHoverBackground: #342e4d !important;
+  --vscode-badge-background: var(--sw-pink) !important;
+  --vscode-badge-foreground: var(--sw-bg) !important;
+
+  /* --- misc --- */
+  --vscode-scrollbarSlider-background: #463a6b88 !important;
+  --vscode-scrollbarSlider-hoverBackground: #5d4d8aaa !important;
+  --vscode-scrollbarSlider-activeBackground: #ff7edb66 !important;
+  --vscode-list-hoverBackground: var(--sw-input) !important;
+  --vscode-list-activeSelectionBackground: var(--sw-input) !important;
+  --vscode-toolbar-hoverBackground: #ffffff14 !important;
+
+  /* --- Kilo's own tokens --- */
+  --color-primary: var(--sw-pink) !important;
+  --color-text-base: #ffffff !important;
+  --color-border-weak-base: var(--sw-border) !important;
+  --color-surface-info-base: var(--sw-elevated) !important;
+  --color-surface-tool-output-base: var(--sw-bg) !important;
+}
+
+/* ---------- user message: elevated card with pink edge ---------- */
+[data-slot=user-message-body] {
+  background: linear-gradient(180deg, #2f2a47, var(--sw-input)) !important;
+  border: 1px solid var(--sw-border) !important;
+  border-left: 2px solid var(--sw-pink) !important;
+  border-radius: var(--sw-radius) !important;
+  box-shadow: 0 1px 3px #00000059, 0 0 0 1px #ff7edb14 inset;
+}
+[data-slot=user-message-text] { color: #ffffff !important; }
+[data-slot=user-message-meta],
+[data-slot=user-message-meta-tail] { color: var(--sw-dim) !important; }
+[data-slot=user-message-attachment] {
+  background: var(--sw-elevated) !important;
+  border: 1px solid var(--sw-border) !important;
+  border-radius: 6px !important;
+}
+[data-slot=user-message-attachment-name] { color: var(--sw-cyan) !important; }
+[data-slot=user-message-queued-indicator] { color: var(--sw-yellow) !important; }
+
+/* ---------- tool call cards ---------- */
+[data-slot=basic-tool-details] {
+  background: var(--sw-elevated) !important;
+  border: 1px solid var(--sw-border) !important;
+  border-radius: var(--sw-radius) !important;
+  box-shadow: 0 1px 2px #00000047;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+[data-slot=basic-tool-details]:hover {
+  border-color: #5d4d8a !important;
+  box-shadow: 0 0 0 1px #ff7edb1f, 0 2px 8px #00000059;
+}
+[data-slot=basic-tool-tool-title] {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em;
+}
+[data-slot=basic-tool-tool-subtitle] { color: var(--sw-muted) !important; }
+[data-slot=basic-tool-tool-arg] {
+  color: var(--sw-cyan) !important;
+  background: #36f9f612 !important;
+  border-radius: 4px !important;
+  padding: 0 4px !important;
+}
+[data-slot=basic-tool-tool-action] { color: var(--sw-pink) !important; }
+[data-slot=basic-tool-tool-indicator],
+[data-slot=basic-tool-tool-spinner] { color: var(--sw-pink) !important; }
+[data-slot=basic-tool-icon] { color: var(--sw-muted) !important; }
+
+/* tool status text */
+[data-slot=tool-status-active] { color: var(--sw-pink) !important; }
+[data-slot=tool-status-done]   { color: var(--sw-muted) !important; }
+[data-slot=tool-status-prefix],
+[data-slot=tool-status-suffix],
+[data-slot=tool-status-tail]   { color: var(--sw-dim) !important; }
+
+/* ---------- file paths in message parts ---------- */
+[data-slot=message-part-filename],
+[data-slot=message-part-title-filename] { color: var(--sw-cyan) !important; }
+[data-slot=message-part-directory],
+[data-slot=message-part-directory-inline],
+[data-slot=message-part-path],
+[data-slot=message-part-meta-line] { color: var(--sw-dim) !important; }
+[data-slot=message-part-title-text] { color: #ffffff !important; font-weight: 600 !important; }
+[data-slot=message-part-title-spinner] { color: var(--sw-pink) !important; }
+
+/* ---------- message header / meta ---------- */
+[data-slot=message-author] { color: var(--sw-pink) !important; font-weight: 600 !important; }
+[data-slot=message-timestamp],
+[data-slot=message-cost] { color: var(--sw-dim) !important; }
+
+/* ---------- error cards ---------- */
+[data-slot=tool-error-card-content],
+[data-slot=message-part-tool-error-content] {
+  background: #2a1b2c !important;
+  border: 1px solid #fe445059 !important;
+  border-left: 2px solid var(--sw-red) !important;
+  border-radius: var(--sw-radius) !important;
+}
+[data-slot=message-part-tool-error-title],
+[data-slot=message-part-tool-error-heading] { color: var(--sw-red) !important; font-weight: 600 !important; }
+[data-slot=message-part-tool-error-message] { color: #ffc9cc !important; }
+[data-slot=message-part-tool-error-code] {
+  background: var(--sw-bg) !important;
+  border-radius: 6px !important;
+  color: #ffc9cc !important;
+}
+.error-card {
+  border-radius: var(--sw-radius) !important;
+  border-color: #fe445059 !important;
+}
+
+/* ---------- cards (generic) ---------- */
+[data-slot=card-title] { color: #ffffff !important; font-weight: 600 !important; }
+[data-slot=card-title-icon] { color: var(--sw-pink) !important; }
+[data-slot=card-description] { color: var(--sw-muted) !important; }
+
+/* ---------- prompt input ---------- */
+.prompt-input-container, [data-slot=custom-input-form] {
+  border-radius: 10px !important;
+  border: 1px solid var(--sw-border) !important;
+  background: var(--sw-input) !important;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.prompt-input-container:focus-within, [data-slot=custom-input-form]:focus-within {
+  border-color: var(--sw-pink) !important;
+  box-shadow: 0 0 0 1px #ff7edb59, 0 0 14px #ff7edb26;
+}
+[data-slot=prompt-input-placeholder] { color: var(--sw-dim) !important; }
+[data-slot=prompt-input-toolbar] { border-top: 1px solid #463a6b66 !important; }
+[data-slot=input-input], .chat-input {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+[data-slot=input-label] { color: var(--sw-muted) !important; }
+[data-slot=input-helper-text] { color: var(--sw-dim) !important; }
+[data-slot=input-error] { color: var(--sw-red) !important; }
+
+/* ---------- task header ---------- */
+[data-slot=task-header-title-label] { color: #ffffff !important; font-weight: 600 !important; }
+[data-slot=task-header-progress] {
+  background: #463a6b4d !important;
+  border-radius: 999px !important;
+  overflow: hidden;
+}
+[data-slot=task-header-progress-fill] {
+  background: linear-gradient(90deg, var(--sw-pink), var(--sw-cyan)) !important;
+}
+[data-slot=task-header-stats],
+[data-slot=task-header-memory-status] { color: var(--sw-dim) !important; }
+[data-slot=task-header-todos-summary] { color: var(--sw-muted) !important; }
+
+/* ---------- copy / icon buttons ---------- */
+[data-slot=markdown-copy-button],
+[data-slot=input-copy-button],
+[data-slot=tool-error-card-copy] {
+  color: var(--sw-muted) !important;
+  border-radius: 5px !important;
+  transition: color .12s ease, background-color .12s ease;
+}
+[data-slot=markdown-copy-button]:hover,
+[data-slot=input-copy-button]:hover,
+[data-slot=tool-error-card-copy]:hover {
+  color: var(--sw-cyan) !important;
+  background: #36f9f61a !important;
+}
+
+/* ---------- links inside chat ---------- */
+[data-slot=exa-tool-link] { color: var(--sw-cyan) !important; }
+
+/* ---------- scrollbars: thin + purple ---------- */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #463a6b99;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: #ff7edb66; background-clip: content-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* ---------- selection ---------- */
+::selection { background: #ff7edb47; color: #ffffff; }
+/* ==== KILO-SYNTHWAVE-BLOCK-END ==== */

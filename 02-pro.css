@@ -1,0 +1,233 @@
+
+/* ==== KILO-SYNTHWAVE-PRO-START ====
+   Layer 2: typography, terminal/diff/permission widgets, overlays,
+   kbd chips, micro-interactions. Palette inherited from the block above.
+   Reversible: delete PRO-START..PRO-END, or restore webview.css.bak. */
+
+:root, html, body {
+  --sw-green: #72f1b8;
+  --sw-orange: #ff8b39;
+  --sw-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, "SF Mono", Consolas, monospace;
+  --sw-lift-1: 0 1px 2px #00000047;
+  --sw-lift-2: 0 4px 16px #00000073, 0 0 0 1px #ffffff0a inset;
+  --sw-glow-pink: 0 0 0 1px #ff7edb59, 0 0 14px #ff7edb26;
+}
+
+/* ---------- typography ---------- */
+[data-slot=basic-tool-tool-arg],
+[data-slot=message-part-filename],
+[data-slot=message-part-path],
+[data-slot=message-part-directory],
+[data-slot=message-part-directory-inline],
+[data-slot=session-turn-diff-filename],
+[data-slot=session-turn-diff-path],
+[data-slot=session-turn-diff-directory],
+[data-slot=permission-diff-filename],
+[data-slot=permission-diff-directory] {
+  font-family: var(--sw-mono) !important;
+  font-variant-ligatures: none;
+  font-size: .92em !important;
+}
+/* numbers that change shouldn't jitter */
+[data-slot=message-cost],
+[data-slot=task-header-stats],
+[data-slot=session-turn-diffs-count],
+[data-slot=diff-changes-additions],
+[data-slot=diff-changes-deletions],
+[data-slot=progress-value-label],
+[data-slot=animated-number-value],
+[data-slot=message-timestamp] {
+  font-variant-numeric: tabular-nums !important;
+  font-feature-settings: "tnum" 1;
+}
+[data-slot=card-title],
+[data-slot=dialog-title],
+[data-slot=popover-title],
+[data-slot=task-header-title-label] { letter-spacing: -.01em !important; }
+
+/* ---------- terminal / bash block ---------- */
+[data-slot=bash-terminal], [data-slot=bash-section] {
+  background: var(--sw-bg) !important;
+  border: 1px solid var(--sw-border) !important;
+  border-radius: var(--sw-radius) !important;
+  box-shadow: var(--sw-lift-1);
+  overflow: hidden;
+}
+[data-slot=bash-pre], [data-slot=bash-section-code] {
+  font-family: var(--sw-mono) !important;
+  color: #e6e0ff !important;
+  background: transparent !important;
+}
+[data-slot=bash-prompt] {
+  color: var(--sw-pink) !important;
+  font-weight: 600 !important;
+  user-select: none;
+}
+[data-slot=bash-copy]:hover { color: var(--sw-cyan) !important; background: #36f9f61a !important; }
+
+/* ---------- diffs ---------- */
+[data-slot=diff-changes-additions] { color: var(--sw-green) !important; font-weight: 600 !important; }
+[data-slot=diff-changes-deletions] { color: var(--sw-red) !important; font-weight: 600 !important; }
+[data-slot=diff-hunk-separator-line-number],
+[data-slot=diff-hunk-separator-content-span] { color: var(--sw-dim) !important; font-family: var(--sw-mono) !important; }
+[data-slot=diff-hunk-separator-content] { background: #463a6b26 !important; }
+[data-slot=session-turn-diffs], [data-slot=session-turn-diff-view] {
+  border: 1px solid var(--sw-border) !important;
+  border-radius: var(--sw-radius) !important;
+  background: var(--sw-elevated) !important;
+}
+[data-slot=session-turn-diffs-header] { border-bottom: 1px solid #463a6b66 !important; }
+[data-slot=session-turn-diffs-label] { color: #ffffff !important; font-weight: 600 !important; }
+[data-slot=session-turn-diffs-meta],
+[data-slot=session-turn-diff-meta] { color: var(--sw-dim) !important; }
+[data-slot=session-turn-diff-filename],
+[data-slot=permission-diff-filename] { color: var(--sw-cyan) !important; }
+[data-slot=session-turn-diffs-count] {
+  background: #ff7edb1f !important;
+  color: var(--sw-pink) !important;
+  border-radius: 999px !important;
+  padding: 0 6px !important;
+}
+
+/* ---------- permission / approval: a decision moment, make it read as one ---------- */
+[data-slot=permission-diff], [data-slot=permission-diffs] {
+  border: 1px solid var(--sw-border) !important;
+  border-left: 2px solid var(--sw-orange) !important;
+  border-radius: var(--sw-radius) !important;
+  background: var(--sw-elevated) !important;
+}
+[data-slot=permission-diff-header] { border-bottom: 1px solid #463a6b66 !important; }
+[data-slot=permission-diff-icon] { color: var(--sw-orange) !important; }
+[data-slot=permission-diff-name] { color: #ffffff !important; font-weight: 600 !important; }
+[data-slot=permission-diff-file-info],
+[data-slot=permission-diff-empty] { color: var(--sw-dim) !important; }
+[data-slot=permission-command-code] {
+  font-family: var(--sw-mono) !important;
+  background: var(--sw-bg) !important;
+  border: 1px solid var(--sw-border) !important;
+  border-radius: 6px !important;
+  color: #e6e0ff !important;
+}
+
+/* ---------- overlays: dialog / popover / hover-card ---------- */
+[data-slot=dialog-content], [data-slot=popover-body], [data-slot=hover-card-body] {
+  background: #1f1d2bf2 !important;
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid var(--sw-border) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--sw-lift-2);
+}
+[data-slot=dialog-header], [data-slot=popover-header] { border-bottom: 1px solid #463a6b66 !important; }
+[data-slot=dialog-title], [data-slot=popover-title] { color: #ffffff !important; font-weight: 600 !important; }
+[data-slot=dialog-description], [data-slot=popover-description] { color: var(--sw-muted) !important; }
+[data-slot=popover-arrow] { fill: #1f1d2b !important; }
+[data-slot=popover-close-button]:hover { color: var(--sw-pink) !important; }
+[data-slot=context-menu-separator],
+[data-slot=dropdown-menu-separator] { background: #463a6b66 !important; }
+
+/* ---------- kbd chips in tooltips ---------- */
+[data-slot=tooltip-keybind-key] {
+  font-family: var(--sw-mono) !important;
+  font-size: .85em !important;
+  background: #2a2640 !important;
+  border: 1px solid var(--sw-border) !important;
+  border-bottom-width: 2px !important;
+  border-radius: 4px !important;
+  padding: 1px 5px !important;
+  color: var(--sw-muted) !important;
+}
+[data-slot=tooltip-keybind] { color: var(--sw-dim) !important; }
+
+/* ---------- progress ---------- */
+[data-slot=progress-track], [data-slot=toast-progress-track] {
+  background: #463a6b4d !important;
+  border-radius: 999px !important;
+  overflow: hidden;
+}
+[data-slot=progress-fill], [data-slot=toast-progress-fill] {
+  background: linear-gradient(90deg, var(--sw-pink), var(--sw-cyan)) !important;
+}
+[data-slot=progress-circle-background] { stroke: #463a6b66 !important; }
+[data-slot=progress-circle-progress] { stroke: var(--sw-pink) !important; }
+[data-slot=progress-label] { color: var(--sw-muted) !important; }
+[data-slot=progress-value-label] { color: #ffffff !important; }
+
+/* ---------- collapsibles: smooth, consistent ---------- */
+[data-slot=collapsible-arrow-icon],
+[data-slot=session-turn-diff-chevron],
+[data-slot=session-turn-diffs-chevron],
+[data-slot=session-review-diff-chevron],
+[data-slot=markdown-mermaid-menu-chevron],
+[data-slot=task-header-todos-arrow] {
+  transition: transform .18s cubic-bezier(.4,0,.2,1), color .12s ease;
+}
+[data-slot=collapsible-trigger]:hover [data-slot=collapsible-arrow-icon],
+[data-slot=accordion-trigger]:hover { color: var(--sw-pink) !important; }
+[data-slot=accordion-item], [data-slot=session-review-accordion-item] {
+  border-bottom: 1px solid #463a6b66 !important;
+}
+
+/* ---------- scroll-to-bottom: glass pill ---------- */
+.scroll-to-bottom-button {
+  background: #2a2640e6 !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--sw-border) !important;
+  border-radius: 999px !important;
+  box-shadow: var(--sw-lift-2);
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.scroll-to-bottom-button:hover {
+  border-color: var(--sw-pink) !important;
+  box-shadow: var(--sw-glow-pink);
+  transform: translateY(-1px);
+}
+
+/* ---------- image preview ---------- */
+[data-slot=image-preview-container], [data-slot=image-preview-content] {
+  background: #1f1d2bf2 !important;
+  border: 1px solid var(--sw-border) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--sw-lift-2);
+}
+[data-slot=image-preview-image], [data-slot=tool-read-image-img] {
+  border-radius: 6px !important;
+  border: 1px solid #463a6b80 !important;
+}
+
+/* ---------- todos ---------- */
+[data-slot=message-part-todo-content],
+[data-slot=task-header-todo-content] { color: var(--sw-muted) !important; }
+[data-slot=task-header-todos-trigger]:hover { color: var(--sw-pink) !important; }
+
+/* ---------- micro-interactions ---------- */
+@keyframes sw-pulse { 0%,100% { opacity: 1 } 50% { opacity: .45 } }
+[data-slot=basic-tool-tool-spinner],
+[data-slot=message-part-title-spinner] { animation: sw-pulse 1.4s ease-in-out infinite; }
+
+@keyframes sw-breathe {
+  0%,100% { box-shadow: 0 0 0 1px #ff7edb1f, 0 1px 2px #00000047 }
+  50%     { box-shadow: 0 0 0 1px #ff7edb54, 0 0 12px #ff7edb2e }
+}
+[data-slot=basic-tool-details]:has([data-slot=basic-tool-tool-spinner]) {
+  animation: sw-breathe 2s ease-in-out infinite;
+}
+[data-slot=tool-status-active] { animation: sw-pulse 1.6s ease-in-out infinite; }
+
+/* ---------- accessible focus ring, one rule everywhere ---------- */
+:focus-visible {
+  outline: 2px solid var(--sw-pink) !important;
+  outline-offset: 1px !important;
+  border-radius: 4px;
+}
+
+/* ---------- respect the OS motion preference ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+/* ==== KILO-SYNTHWAVE-PRO-END ==== */

@@ -1,0 +1,238 @@
+
+/* ==== KILO-SYNTHWAVE-STATES-START ====
+   Layer 3: Kilo's own semantic design tokens + code blocks, reasoning
+   ("thinking"), task tools, and live states (streaming / done / failed).
+   Layers 1-2 themed VSCode vars; this themes Kilo's OWN system, which is
+   what actually paints these widgets.
+   Reversible: delete STATES-START..STATES-END, or run apply.ps1 -Revert. */
+
+/* Kilo defines its dark tokens under `.dark` / `[data-theme=dark]`,
+   which outrank :root — !important is what carries these. */
+:root, html, body, .dark, [data-theme=dark] {
+  /* surfaces */
+  --surface-base: #1a1726 !important;
+  --surface-secondary: #1f1d2b !important;
+  --surface-weak: #1f1d2b !important;
+  --surface-weaker: #262335 !important;
+  --surface-raised-base: #1f1d2b !important;
+  --surface-raised-strong: #262335 !important;
+  --surface-raised-stronger: #2a2640 !important;
+  --surface-raised-stronger-non-alpha: #2a2640 !important;
+  --surface-float-base: #1f1d2b !important;
+  --surface-inset-base: #16131f !important;
+  --surface-inset-strong: #131020 !important;
+  --surface-tool-output-base: #16131f !important;
+  --surface-hover: #ffffff0f !important;
+  --surface-base-hover: #ffffff0f !important;
+  --surface-brand-base: #ff7edb !important;
+  --surface-brand-hover: #ff9ce4 !important;
+
+  /* semantic surfaces */
+  --surface-info-base: #ff7edb1f !important;
+  --surface-info-weak: #ff7edb14 !important;
+  --surface-success-base: #72f1b81f !important;
+  --surface-success-weak: #72f1b814 !important;
+  --surface-warning-base: #fede5d1f !important;
+  --surface-warning-weak: #fede5d14 !important;
+  --surface-critical-base: #fe44501f !important;
+  --surface-critical-weak: #fe445014 !important;
+
+  /* text */
+  --text-base: #ffffff !important;
+  --text-strong: #ffffff !important;
+  --text-stronger: #ffffff !important;
+  --text-weak: #b8a7d9 !important;
+  --text-weak-base: #b8a7d9 !important;
+  --text-weaker: #6a5a99 !important;
+  --text-muted: #6a5a99 !important;
+  --text-link-base: #36f9f6 !important;
+  --text-interactive-base: #36f9f6 !important;
+  --text-success: #72f1b8 !important;
+  --text-warning: #fede5d !important;
+  --text-danger: #fe4450 !important;
+  --text-error: #fe4450 !important;
+  --text-info: #ff7edb !important;
+  --text-on-brand-base: #1a1726 !important;
+  --text-on-interactive-base: #1a1726 !important;
+
+  /* icons */
+  --icon-base: #b8a7d9 !important;
+  --icon-hover: #ffffff !important;
+  --icon-active: #ffffff !important;
+  --icon-brand-base: #ff7edb !important;
+  --icon-interactive-base: #36f9f6 !important;
+  --icon-success-base: #72f1b8 !important;
+  --icon-critical-base: #fe4450 !important;
+  --icon-info-base: #ff7edb !important;
+
+  /* borders */
+  --border-base: #463a6b !important;
+  --border-color: #463a6b !important;
+  --border-weak-base: #463a6b !important;
+  --border-weaker-base: #463a6b80 !important;
+  --border-strong-base: #5d4d8a !important;
+  --border-hover: #5d4d8a !important;
+  --border-focus: #ff7edb !important;
+  --border-active: #ff7edb !important;
+  --border-selected: #ff7edb !important;
+  --border-success-base: #72f1b866 !important;
+  --border-warning-base: #fede5d66 !important;
+  --border-critical-base: #fe445066 !important;
+  --border-info-base: #ff7edb66 !important;
+
+  /* diff */
+  --icon-diff-add-base: #72f1b8 !important;
+  --icon-diff-delete-base: #fe4450 !important;
+  --icon-diff-modified-base: #ff8b39 !important;
+  --text-diff-add-base: #72f1b8 !important;
+  --text-diff-add-strong: #a5f8d3 !important;
+  --text-diff-delete-base: #fe4450 !important;
+  --text-diff-delete-strong: #ff8f96 !important;
+  --surface-diff-add-weaker: #72f1b80f !important;
+  --surface-diff-add-weak: #72f1b81a !important;
+  --surface-diff-add-base: #72f1b826 !important;
+  --surface-diff-add-strong: #72f1b840 !important;
+  --surface-diff-delete-weaker: #fe44500f !important;
+  --surface-diff-delete-weak: #fe44501a !important;
+  --surface-diff-delete-base: #fe445026 !important;
+  --surface-diff-delete-strong: #fe445040 !important;
+  --surface-diff-unchanged-base: transparent !important;
+
+  /* Kilo already ships a shimmer engine for streaming text - colour it */
+  --text-shimmer-base-color: #6a5a99 !important;
+  --text-shimmer-peak-color: #ff7edb !important;
+}
+
+/* ---------- code blocks (Shiki) ---------- */
+.shiki {
+  border: 1px solid var(--sw-border) !important;
+  border-radius: var(--sw-radius) !important;
+  background: #16131f !important;
+  box-shadow: var(--sw-lift-1);
+  font-family: var(--sw-mono) !important;
+  font-variant-ligatures: none;
+  line-height: 1.55 !important;
+  tab-size: 2;
+}
+.shiki code { font-family: var(--sw-mono) !important; }
+[data-component=markdown] .shiki { margin: 8px 0 !important; }
+/* inline code: a chip, not a wall */
+[data-component=markdown] :not(pre) > code {
+  font-family: var(--sw-mono) !important;
+  font-size: .9em !important;
+  background: #ff7edb14 !important;
+  border: 1px solid #463a6b66 !important;
+  border-radius: 4px !important;
+  padding: .5px 4px !important;
+  color: #ffc2ee !important;
+}
+[data-component=markdown] blockquote {
+  border-left: 2px solid var(--sw-pink) !important;
+  background: #ff7edb0d !important;
+  border-radius: 0 6px 6px 0 !important;
+}
+[data-component=markdown] hr { border-top: 1px solid #463a6b66 !important; height: 0 !important; }
+[data-component=markdown] table { border-radius: 6px; overflow: hidden; }
+[data-component=markdown] th {
+  background: #2a2640 !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid var(--sw-border) !important;
+}
+[data-component=markdown] td { border-bottom: 1px solid #463a6b40 !important; }
+
+/* ---------- reasoning / "thinking" ---------- */
+[data-slot=reasoning-details] {
+  background: linear-gradient(180deg, #241f38, var(--sw-elevated)) !important;
+  border: 1px solid #463a6b99 !important;
+  border-left: 2px solid var(--sw-pink) !important;
+  border-radius: var(--sw-radius) !important;
+  overflow: hidden;
+}
+[data-slot=reasoning-header] { color: var(--sw-muted) !important; }
+[data-slot=reasoning-label] {
+  color: var(--sw-pink) !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase;
+  font-size: .82em !important;
+}
+[data-slot=reasoning-title] { color: var(--sw-muted) !important; font-style: italic !important; }
+[data-slot=reasoning-content] {
+  color: #cdbfe8 !important;
+  font-style: italic !important;
+  line-height: 1.6 !important;
+}
+/* while the model is still thinking, the card glows and the label breathes */
+[data-slot=reasoning-details][data-streaming] {
+  border-left-color: var(--sw-cyan) !important;
+  box-shadow: 0 0 0 1px #36f9f61f, 0 0 16px #36f9f614;
+}
+[data-slot=reasoning-details][data-streaming] [data-slot=reasoning-label] {
+  color: var(--sw-cyan) !important;
+  animation: sw-pulse 1.5s ease-in-out infinite;
+}
+
+/* ---------- task tools ---------- */
+[data-component=task-tools] {
+  background: #16131f !important;
+  border: 1px solid #463a6b66 !important;
+  border-radius: var(--sw-radius) !important;
+}
+[data-slot=task-tool-item] {
+  border-radius: 5px !important;
+  transition: background-color .12s ease;
+}
+[data-slot=task-tool-item]:hover { background: #ffffff0a !important; }
+[data-slot=task-tool-title] { color: #ffffff !important; font-weight: 600 !important; }
+[data-slot=task-tool-subtitle] {
+  color: var(--sw-dim) !important;
+  font-family: var(--sw-mono) !important;
+  font-size: .88em !important;
+}
+
+/* ---------- tool count summary ---------- */
+[data-slot=tool-count-summary-item] { color: var(--sw-muted) !important; }
+[data-slot=tool-count-summary-prefix],
+[data-slot=tool-count-label-before],
+[data-slot=tool-count-label-suffix] { color: var(--sw-dim) !important; }
+[data-slot=tool-count-label-word] { color: var(--sw-pink) !important; font-weight: 600 !important; }
+[data-slot=tool-count-summary-empty] { color: var(--sw-dim) !important; font-style: italic !important; }
+
+/* ---------- context tools ---------- */
+[data-slot=context-tool-group-title] { color: #ffffff !important; font-weight: 600 !important; }
+[data-slot=context-tool-group-summary],
+[data-slot=context-tool-rolling-detail],
+[data-slot=context-tool-expanded-detail] { color: var(--sw-dim) !important; }
+[data-slot=context-tool-rolling-action],
+[data-slot=context-tool-expanded-action] { color: var(--sw-cyan) !important; }
+
+/* ---------- shell submessages ---------- */
+[data-slot=shell-submessage-value] {
+  font-family: var(--sw-mono) !important;
+  color: var(--sw-muted) !important;
+}
+
+/* ---------- live state: streaming / done / interrupted ---------- */
+[data-streaming] [data-slot=basic-tool-tool-title] { color: var(--sw-cyan) !important; }
+[data-status=completed] { color: var(--sw-green) !important; }
+[data-status=checkpoint] { color: var(--sw-muted) !important; }
+[data-completed=true], [data-all-done=true] { --sw-accent: var(--sw-green); }
+[data-interrupted] [data-slot=basic-tool-tool-title],
+[data-interrupted] [data-slot=message-part-title-text] {
+  color: var(--sw-orange) !important;
+  text-decoration: line-through;
+  text-decoration-color: #ff8b3980;
+}
+[data-slot=basic-tool-details][data-status=error],
+[data-slot=basic-tool-details][data-kind=error] {
+  border-left: 2px solid var(--sw-red) !important;
+}
+
+/* ---------- todos: done items recede ---------- */
+[data-slot=task-header-todos-list] [data-checked=true],
+[data-slot=task-header-todos-list] [data-completed=true] {
+  color: var(--sw-dim) !important;
+  text-decoration: line-through;
+  text-decoration-color: #6a5a9980;
+}
+/* ==== KILO-SYNTHWAVE-STATES-END ==== */
